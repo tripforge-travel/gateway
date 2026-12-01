@@ -1,7 +1,7 @@
 # Perf environment values for gateway (namespace tripforge-edge).
 image:
   repository: __ECR_REGISTRY__/tripforge/gateway
-  tag: 0.1.0-de4d27d
+  tag: 0.1.0-22a8e75
 # Busiest hour: ~60 searches/s, ~5 bookings/s, ~10 "My trips"/s, each with a token check against auth.
 replicas: 2
 javaOpts: "-XX:MaxRAMPercentage=75"
