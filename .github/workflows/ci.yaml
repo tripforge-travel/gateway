@@ -3,6 +3,7 @@
 # variable AWS_ROLE_ARN is set (the platform sets it once the registry exists).
 name: ci
 on:
+  workflow_dispatch:
   pull_request:
   push:
     branches: [main]
