@@ -1,0 +1,16 @@
+# Common chart values for gateway (all environments).
+service:
+  name: gateway
+  team: edge
+  port: 8080
+
+chart:
+  version: 0.1.0
+
+# Spring configuration mounted as /config/application.yaml, on top of the jar's application.yaml.
+config:
+  gateway:
+    client:
+      connect-timeout: 2s
+      read-timeout: 10s
+      auth-read-timeout: 2s
