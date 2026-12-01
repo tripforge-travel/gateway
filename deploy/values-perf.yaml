@@ -1,20 +1,16 @@
 # Perf environment values for gateway (namespace tripforge-edge).
 image:
   repository: __ECR_REGISTRY__/tripforge/gateway
-  tag: 0.1.0-0000000
-
+  tag: 0.1.0-de4d27d
 # Busiest hour: ~60 searches/s, ~5 bookings/s, ~10 "My trips"/s, each with a token check against auth.
 replicas: 2
-
 javaOpts: "-XX:MaxRAMPercentage=75"
-
 resources:
   requests:
     cpu: 500m
     memory: 512Mi
   limits:
     memory: 1Gi
-
 env:
   AUTH_URL: http://auth.tripforge-edge.svc.cluster.local:8080
   SEARCH_URL: http://search.tripforge-shopping.svc.cluster.local:8080
@@ -22,10 +18,8 @@ env:
   CUSTOMER_URL: http://customer.tripforge-customer.svc.cluster.local:8080
   ITINERARY_URL: http://itinerary.tripforge-customer.svc.cluster.local:8080
   LOYALTY_URL: http://loyalty.tripforge-customer.svc.cluster.local:8080
-
 # gateway owns no datastore and holds no secrets.
 secrets: []
-
 pdb:
   enabled: true
   minAvailable: 1
